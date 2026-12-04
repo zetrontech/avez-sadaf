@@ -1,0 +1,1588 @@
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+
+    color:#4a5668;
+
+    font-family:'Montserrat',sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 10%,
+        rgba(176,199,224,.38),
+        transparent 28%),
+
+        radial-gradient(circle at 85% 80%,
+        rgba(214,196,150,.20),
+        transparent 30%),
+
+        #eef3f8;
+}
+
+
+/* =========================================================
+   OPENING SCREEN
+========================================================= */
+
+#opening-overlay{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fbfdff 0%,
+            #edf3f9 50%,
+            #d3dfec 100%
+        );
+
+    transition:opacity .3s ease;
+}
+
+#opening-overlay.open{
+    pointer-events:none;
+}
+
+/* subtle geometric background */
+
+.opening-pattern{
+    position:absolute;
+    inset:-50px;
+
+    opacity:.12;
+
+    background-image:
+        linear-gradient(30deg,
+        transparent 46%,
+        #b89559 47%,
+        transparent 48%),
+
+        linear-gradient(150deg,
+        transparent 46%,
+        #b89559 47%,
+        transparent 48%);
+
+    background-size:60px 60px;
+
+    transform:rotate(5deg);
+}
+
+
+/* side curtains */
+
+.curtain{
+    position:absolute;
+    top:0;
+
+    width:50%;
+    height:100%;
+
+    z-index:5;
+
+    background:
+        linear-gradient(
+            90deg,
+            #d2deeb,
+            #f1f6fb 20%,
+            #d9e4ef 40%,
+            #fafcff 52%,
+            #d4e0ec 75%,
+            #eef4fa
+        );
+
+    transition:
+        transform 1.5s
+        cubic-bezier(.77,0,.175,1);
+}
+
+.curtain::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.35;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 20px,
+            rgba(255,255,255,.5) 21px 24px,
+            transparent 25px 43px
+        );
+}
+
+.curtain.left{
+    left:0;
+}
+
+.curtain.right{
+    right:0;
+}
+
+#opening-overlay.open .curtain.left{
+    transform:translateX(-100%);
+}
+
+#opening-overlay.open .curtain.right{
+    transform:translateX(100%);
+}
+
+
+/* opening arch */
+
+.opening-pattern{
+    position:absolute;
+    inset:-50px;
+
+    opacity:.12;
+
+    transition:opacity .3s ease;
+
+    background-image:
+        linear-gradient(30deg,
+        transparent 46%,
+        #b89559 47%,
+        transparent 48%),
+
+        linear-gradient(150deg,
+        transparent 46%,
+        #b89559 47%,
+        transparent 48%);
+
+    background-size:60px 60px;
+
+    transform:rotate(5deg);
+}
+
+.opening-arch::before{
+    content:"";
+
+    position:absolute;
+    inset:11px;
+
+    border:1px solid rgba(174,139,77,.25);
+
+    border-bottom:0;
+
+    border-radius:150px 150px 0 0;
+}
+
+
+/* opening content */
+
+.opening-content{
+    position:relative;
+    z-index:10;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+}
+
+#opening-overlay.open .opening-content,
+#opening-overlay.open .opening-arch,
+#opening-overlay.open .opening-pattern,
+#opening-overlay.open .monogram{
+    opacity:0;
+    visibility:hidden;
+    transform:scale(.85);
+    pointer-events:none;
+}
+
+
+
+.opening-label{
+    color:#aa8550;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.55rem;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+}
+
+
+.opening-bismillah{
+    margin-top:15px;
+
+    color:#4b5a70;
+
+    font-family:'Noto Naskh Arabic',serif;
+
+    font-size:1.65rem;
+}
+
+
+/* monogram */
+
+.monogram{
+    position:relative;
+
+    width:145px;
+    height:145px;
+
+    margin:24px auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fbfdff,
+            #dfe8f2
+        );
+
+    border:1px solid #b99355;
+
+    box-shadow:
+        0 0 0 7px rgba(185,147,85,.08),
+        0 12px 35px rgba(49,70,98,.14);
+
+        transition: opacity .3s ease, transform .3s ease;
+}
+
+.monogram::before{
+    content:"";
+
+    position:absolute;
+    inset:10px;
+
+    border:1px solid rgba(185,147,85,.38);
+
+    border-radius:50%;
+}
+
+.monogram::after{
+    content:"✦";
+
+    position:absolute;
+
+    top:-9px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    padding:0 8px;
+
+    color:#b18a51;
+
+    background:#eef4fa;
+}
+
+.monogram span{
+    color:#4a6a8e;
+    font-family:'Parisienne',cursive;
+    font-weight:400;
+    letter-spacing:-1px;
+    font-size:3.2rem;
+}
+
+.opening-line{
+    width:90px;
+    height:1px;
+
+    margin:18px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #b99355,
+            transparent
+        );
+}
+
+
+.opening-tap{
+    color:#55657a;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.58rem;
+
+    letter-spacing:2.5px;
+
+    text-transform:uppercase;
+}
+
+
+.opening-sub{
+    margin-top:10px;
+
+    color:#4f6d8f;
+
+    font-size:.55rem;
+
+    letter-spacing:1px;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+    width:min(100%,620px);
+
+    margin:auto;
+
+    padding:18px 9px 50px;
+}
+
+
+/* =========================================================
+   MAIN INVITATION SHEET
+========================================================= */
+
+.invitation{
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fbfdff,
+            #eef4fa
+        );
+
+    border:1px solid rgba(177,139,78,.65);
+
+    box-shadow:
+        0 25px 70px rgba(44,64,92,.14);
+}
+
+
+/* double border */
+
+.invitation::before{
+    content:"";
+
+    position:absolute;
+    inset:9px;
+
+    border:1px solid rgba(177,139,78,.32);
+
+    pointer-events:none;
+
+    z-index:1;
+}
+
+.invitation::after{
+    content:"";
+
+    position:absolute;
+    inset:16px;
+
+    border:1px solid rgba(177,139,78,.14);
+
+    pointer-events:none;
+
+    z-index:1;
+}
+
+
+/* =========================================================
+   FLORAL CORNERS
+========================================================= */
+
+.flower{
+    position:absolute;
+
+    z-index:2;
+
+    width:110px;
+    height:110px;
+
+    opacity:.7;
+
+    pointer-events:none;
+}
+
+.flower.top-left{
+    top:0;
+    left:0;
+}
+
+.flower.top-right{
+    top:0;
+    right:0;
+
+    transform:scaleX(-1);
+}
+
+.flower.bottom-left{
+    bottom:0;
+    left:0;
+
+    transform:scaleY(-1);
+}
+
+.flower.bottom-right{
+    bottom:0;
+    right:0;
+
+    transform:scale(-1);
+}
+
+.flower::before,
+.flower::after{
+    content:"";
+
+    position:absolute;
+
+    border:1px solid rgba(110,140,175,.5);
+
+    border-radius:100% 0 100% 0;
+
+    transform:rotate(35deg);
+}
+
+.flower::before{
+    width:40px;
+    height:65px;
+
+    left:10px;
+    top:12px;
+}
+
+.flower::after{
+    width:30px;
+    height:50px;
+
+    left:35px;
+    top:45px;
+
+    transform:rotate(75deg);
+}
+
+.flower i{
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#c69b72;
+
+    top:48px;
+    left:42px;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.introduction{
+    position:relative;
+
+    z-index:3;
+
+    text-align:center;
+
+    padding:
+        58px
+        28px
+        30px;
+}
+
+
+/* typography */
+.nikah-label{
+  position:relative;z-index:5;
+  margin-top:12px;
+  color:#4f6d8f;
+  font:2.9rem/1.15 'Parisienne',cursive;
+  transform:rotate(0deg);
+  text-shadow:1px 2px 0 rgba(255,255,255,.8);
+}
+.est{
+  position:relative;z-index:5;
+  margin-top:-5px;
+  color:var(--gold);
+  font:.58rem 'Cinzel',serif;letter-spacing:5px;text-transform:uppercase;
+}
+
+.translation{
+    position:relative;
+    z-index:5;
+    color:#5e6b7c;
+    font-family:'Cinzel',serif;
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.bismillah{
+    color:#4a5870;
+
+    font-family:'Noto Naskh Arabic',serif;
+
+    font-size:2rem;
+}
+
+
+.blessing{
+    margin-top:7px;
+
+    color:#ad8951;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.58rem;
+
+    line-height:1.7;
+
+    letter-spacing:2px;
+}
+
+
+.intro-text{
+    margin:25px auto 0;
+
+    max-width:400px;
+
+    color:#66727f;
+
+    font-size:.70rem;
+
+    line-height:1.9;
+
+    letter-spacing:1.1px;
+
+    text-transform:uppercase;
+}
+
+
+.host{
+    margin-top:13px;
+
+    color:#3f5470;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.90rem;
+
+    letter-spacing:1px;
+}
+
+
+/* =========================================================
+   ORNAMENT
+========================================================= */
+
+.ornament{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:10px;
+
+    margin:22px auto;
+}
+
+.ornament::before,
+.ornament::after{
+    content:"";
+
+    width:85px;
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d4bd8c
+        );
+}
+
+.ornament::after{
+    transform:rotate(180deg);
+}
+
+.ornament span{
+    color:#b48b50;
+
+    font-size:.65rem;
+}
+
+
+/* =========================================================
+   MAIN NAMES AREA
+========================================================= */
+
+.names-area{
+    position:relative;
+
+    z-index:3;
+
+    padding:
+        5px
+        25px
+        38px;
+
+    text-align:center;
+}
+
+
+.invitation-line{
+    color:#66727f;
+
+    font-size:.71rem;
+
+    line-height:1.8;
+}
+
+
+.dawat{
+    margin-top:8px;
+
+    color:#aa8050;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.73rem;
+
+    letter-spacing:2px;
+}
+
+
+/* person */
+
+.person{
+    margin-top:-12px;
+}
+
+
+.person-label{
+    color:#ad8951;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.60rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+}
+
+
+.person-name{
+    margin-top:5px;
+
+    color:#4f6d8f;
+
+    font-family:'Parisienne',cursive;
+
+    font-size:3.1rem;
+
+    line-height:1;
+}
+
+
+
+.parent{
+    margin-top:6px;
+
+    color:#5b6b80;
+
+    font-size:.75rem;
+}
+
+
+.weds{
+    margin:25px 0;
+
+    color:#aa8855;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.70rem;
+
+    letter-spacing:4px;
+}
+
+.weds::before,
+.weds::after{
+    content:"✦";
+
+    margin:0 2px;
+
+    color:#d2b981;
+}
+
+
+/* =========================================================
+   DATE PANEL
+========================================================= */
+
+.date-panel{
+    margin:5px auto 0;
+
+    max-width:390px;
+
+    padding:16px 12px;
+
+    border-top:1px solid #d3bd8e;
+
+    border-bottom:1px solid #d3bd8e;
+}
+
+
+.date-main{
+    color:#3e4b5e;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.90rem;
+
+    letter-spacing:1px;
+    font-weight:700 ;
+}
+
+
+.date-hijri{
+    margin-top:5px;
+
+    color:#6e7a88;
+
+    font-family:'Noto Naskh Arabic',serif;
+    
+    font-size:.80rem;
+    font-weight:500;
+}
+
+/* =========================================================
+   DUA
+========================================================= */
+
+/* =========================================================
+   NO GIFTS MESSAGE
+========================================================= */
+
+.no-gifts{
+    margin-top:-45px;
+    margin-bottom:10px;
+    text-align:center;
+    color:#4f6d8f;
+    font-family:'Cinzel',serif;
+    font-size:15px;
+    font-weight:1000;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+}
+
+.no-gifts::before,
+.no-gifts::after{
+    content:"✦";
+
+    margin:0 0px;
+
+    color:#b18a51;
+
+    font-size:.8rem;
+}
+
+.dua-area{
+    position:relative;
+
+    z-index:3;
+
+    text-align:center;
+
+    padding:
+        25px
+        25px
+        35px;
+}
+
+
+.dua-symbol{
+    color:#b18a51;
+
+    font-size:.9rem;
+}
+
+
+.dua-arabic{
+    margin-top:10px;
+
+    color:#4a5870;
+
+    font-family:'Noto Naskh Arabic',serif;
+
+    font-size:1.2rem;
+    font-weight: 1000;
+    line-height:1.9;
+}
+
+
+.dua-english{
+    max-width:400px;
+
+    margin:5px auto 0;
+
+    color:#6b7684;
+
+    font-size:.60rem;
+    font-weight: 500;
+    line-height:1.7;
+
+    font-style:italic;
+}
+
+
+/* =========================================================
+   INFORMATION AREA
+========================================================= */
+
+.info-area{
+    position:relative;
+
+    z-index:3;
+
+    padding:
+        35px
+        25px
+        30px;
+
+    background:
+        rgba(214,227,240,.45);
+
+    border-top:1px solid rgba(177,139,78,.25);
+}
+
+
+/* =========================================================
+   COUNTDOWN
+========================================================= */
+
+.countdown-heading{
+    text-align:center;
+}
+
+
+.heading-small{
+    color:#aa8451;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.60rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+}
+
+
+.heading-main{
+    margin-top:6px;
+
+    color:#47586e;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.90rem;
+    font-weight: 500;
+    letter-spacing:2px;
+}
+
+
+.countdown{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:7px;
+
+    max-width:430px;
+
+    margin:18px auto 0;
+}
+
+
+.count{
+    padding:13px 3px 11px;
+
+    text-align:center;
+
+    background:
+        rgba(251,253,255,.8);
+
+    border:1px solid rgba(177,139,78,.32);
+}
+
+
+.count strong{
+    display:block;
+
+    color:#4f6d8f;
+
+    font-family:'Cinzel',serif;
+
+    font-size:1.15rem;
+}
+
+
+.count span{
+    display:block;
+
+    margin-top:4px;
+
+    color:#6e7a88;
+
+    font-size:.44rem;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+}
+
+
+/* =========================================================
+   EVENT DETAILS
+========================================================= */
+
+.event{
+    margin-top:30px;
+
+    padding-top:27px;
+
+    border-top:1px solid rgba(177,139,78,.25);
+    font-weight: 500;
+    text-align:center;
+}
+
+
+.event-title{
+    color:#47586e;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.90rem;
+    font-weight: 800;
+    letter-spacing:2px;
+}
+
+
+.event-badge{
+    display:inline-block;
+
+    margin-top:13px;
+
+    padding:8px 17px;
+
+    color:#fffaf2;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a9844f,
+            #c4a66c
+        );
+
+    font-family:'Cinzel',serif;
+
+    font-size:.55rem;
+
+    letter-spacing:2px;
+}
+
+
+.event-date{
+    margin-top:13px;
+
+    color:#3e4b5e;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.90rem;
+    font-weight: 800;
+}
+
+
+.event-time{
+    margin-top:6px;
+
+    color:#5e6b7c;
+
+    font-size:.80rem;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   VENUE
+========================================================= */
+
+.venue{
+    margin-top:18px;
+
+    padding-top:18px;
+
+    border-top:1px solid rgba(177,139,78,.25);
+
+    text-align:center;
+    font-weight: 600;
+    font-size: large;
+}
+
+
+.venue-label{
+    color:#ad8851;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.8rem;
+
+    letter-spacing:3px;
+}
+
+
+.venue-name{
+    margin-top:9px;
+
+    color:#3e4b5e;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.95rem;
+    font-weight: 800;
+    line-height:1.5;
+
+    letter-spacing:1px;
+}
+
+
+.address{
+    margin:9px auto 0;
+
+    max-width:400px;
+
+    color:#5e6b7c;
+
+    font-size:.70rem;
+
+    line-height:1.75;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.buttons{
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:11px;
+
+    margin-top:18px;
+}
+
+
+.button{
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:6px;
+
+    min-width:125px;
+
+    padding:10px 13px;
+
+    color:#fffaf3;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a5804c,
+            #c1a065
+        );
+
+    text-decoration:none;
+
+    border-radius:2px;
+
+    font-size:.65rem;
+
+    font-weight:800;
+
+    letter-spacing:.4px;
+
+    transition:.25s;
+}
+
+
+.button:hover{
+    transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   CLOSING
+========================================================= */
+
+.closing{
+    position:relative;
+
+    z-index:3;
+
+    padding:
+        30px
+        25px
+        40px;
+
+    text-align:center;
+}
+
+
+.closing-line{
+    width:100px;
+
+    height:1px;
+
+    margin:0 auto 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #c4a66d,
+            transparent
+        );
+}
+
+
+.closing-small{
+    color:#3f4a5a;
+
+    font-family:'Cinzel',serif;
+
+    font-size:.70rem;
+    font-weight: 600;
+
+    letter-spacing:2px;
+}
+
+
+.closing-text{
+    margin-top:5px;
+
+    color:#3f4a5a;
+
+    font-size:.65rem;
+
+    letter-spacing:1px;
+}
+
+
+.family{
+    margin-top:8px;
+
+    color:#4f6d8f;
+
+    font-family:'Parisienne',cursive;
+
+    font-size:1.1rem;
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+.music-button{
+    position:fixed;
+
+    right:15px;
+    bottom:15px;
+
+    z-index:9000;
+
+    width:47px;
+    height:47px;
+
+    border:1px solid #fff;
+
+    border-radius:50%;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a5804d,
+            #c2a366
+        );
+
+    box-shadow:
+        0 7px 22px rgba(44,64,92,.22);
+
+    cursor:pointer;
+}
+
+
+.music-button.playing{
+    animation:pulse 1.7s infinite;
+}
+
+
+@keyframes pulse{
+
+    50%{
+        box-shadow:
+            0 0 0 8px rgba(174,139,77,.12),
+            0 7px 22px rgba(44,64,92,.2);
+    }
+
+}
+
+
+/* =========================================================
+   FALLING PETALS
+========================================================= */
+
+.petal{
+    position:fixed;
+
+    top:-20px;
+
+    z-index:8000;
+
+    pointer-events:none;
+
+    width:9px;
+    height:13px;
+
+    border-radius:
+        80% 20% 80% 20%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3edf7,
+            #8fabc9
+        );
+
+    opacity:.72;
+
+    animation:
+        fall linear forwards;
+}
+
+
+.petal::after{
+    content:"";
+
+    position:absolute;
+
+    width:4px;
+    height:4px;
+
+    border-radius:50%;
+
+    background:#d2b174;
+
+    top:4px;
+    left:5px;
+}
+
+
+@keyframes fall{
+
+    0%{
+        opacity:0;
+
+        transform:
+            translate3d(0,-20px,0)
+            rotate(0deg);
+    }
+
+    12%{
+        opacity:.75;
+    }
+
+    50%{
+        transform:
+            translate3d(45px,50vh,0)
+            rotate(230deg);
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+            translate3d(-40px,110vh,0)
+            rotate(500deg);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:500px){
+
+    .page{
+        padding:
+            7px
+            5px
+            40px;
+    }
+
+    .introduction{
+        padding:
+            53px
+            20px
+            28px;
+    }
+
+    .names-area{
+        padding:
+            5px
+            18px
+            35px;
+    }
+
+    .info-area{
+        padding:
+            30px
+            18px
+            28px;
+    }
+
+    .closing{
+        padding:
+            27px
+            18px
+            35px;
+    }
+
+    .person-name{
+        font-size:3.6rem;
+    }
+
+    .bismillah{
+        font-size:1.75rem;
+    }
+
+    .flower{
+        transform:scale(.82);
+    }
+
+}
+
+
+@media(max-width:360px){
+
+    .person-name{
+        font-size:3.15rem;
+    }
+
+    .count strong{
+        font-size:1rem;
+    }
+
+    .date-main{
+        font-size:.72rem;
+    }
+
+}
+
+
+
+/* =========================================================
+   AVEZ & SADAF ADDITIONS
+========================================================= */
+
+.monogram span{
+    font-size:3rem;
+    letter-spacing:0;
+    padding-top:4px;
+}
+
+.opening-names{
+    margin-top:2px;
+    color:#4f6d8f;
+    font-family:'Parisienne',cursive;
+    font-size:1.55rem;
+}
+
+.opening-names em{
+    font-style:normal;
+    font-family:'Cinzel',serif;
+    font-size:.62rem;
+    letter-spacing:3px;
+    color:#aa8550;
+    margin:0 8px;
+    vertical-align:middle;
+}
+
+.translation{
+    font-weight:600;
+    line-height:1.7;
+    margin-top:6px;
+}
+
+.host{
+    font-weight:600;
+}
+
+.invitation-line{
+    margin:0 auto;
+    max-width:380px;
+    font-size:.74rem;
+    font-style:italic;
+}
+
+.person-name{
+    font-size:3.4rem;
+    line-height:1.15;
+}
+
+.names-area{
+    padding-top:28px;
+}
+
+.person{
+    margin-top:0;
+}
+
+.weds{
+    margin:18px 0;
+}
+
+.date-panel{
+    margin-top:0;
+}
+
+.date-hijri{
+    font-family:'Montserrat',sans-serif;
+    font-size:.74rem;
+}
+
+.no-gifts{
+    margin-top:-20px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.event-time + .event-time{
+    margin-top:3px;
+}
+
+.address{
+    font-size:.74rem;
+    font-weight:500;
+}
+
+.ics-link{
+    display:inline-block;
+    margin-top:10px;
+    color:#6e7a88;
+    font-size:.6rem;
+    letter-spacing:.5px;
+    text-decoration:underline;
+    text-underline-offset:2px;
+}
+
+.closing-small{
+    margin-top:12px;
+}
+
+.closing-small:first-of-type{
+    margin-top:0;
+}
+
+.closing-text{
+    font-size:.72rem;
+    font-weight:500;
+}
+
+.family{
+    font-size:1.75rem;
+    line-height:1.2;
+}
+
+.appreciate{
+    margin:20px auto 0;
+    max-width:380px;
+    color:#4a5668;
+    font-size:.72rem;
+    font-style:italic;
+    line-height:1.7;
+}
+
+.request{
+    margin-top:8px;
+    color:#3f4a5a;
+    font-family:'Cinzel',serif;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.zt-credit{
+    padding:18px 0 6px;
+    text-align:center;
+    color:#7d8a9b;
+    font-size:.6rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.zt-credit a:hover{
+    color:#a5804c !important;
+}
+
+.monogram span{ font-size:2.7rem; white-space:nowrap; }
+.date-main span{ display:block; }
+.family{ font-size:1.5rem; }
+@media(max-width:360px){ .family{ font-size:1.3rem; } }

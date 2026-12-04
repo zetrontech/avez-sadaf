@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Avez & Sadaf//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:avez-sadaf-wedding-20261226
+DTSTAMP:20261204T000000Z
+DTSTART:20261226T133000Z
+DTEND:20261226T163000Z
+SUMMARY:Wedding of Avez & Sadaf
+DESCRIPTION:Wedding Invitation - Avez weds Sadaf. After Namaaz-e-Magrib Followed By Dinner\, Between 7.00 p.m. to 10.00 p.m.
+LOCATION:Ground of the Church of St. Mary the Virgin\, Below Elphinstone Bridge\, Jagannath Bhatankar Road\, Near Parel Railway Station\, Parel East\, Mumbai - 400012
+END:VEVENT
+END:VCALENDAR
