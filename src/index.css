@@ -1586,3 +1586,35 @@ body{
 .date-main span{ display:block; }
 .family{ font-size:1.5rem; }
 @media(max-width:360px){ .family{ font-size:1.3rem; } }
+
+/* Client round 2: readable names (Playfair Display) */
+.monogram span{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:2.5rem;
+    letter-spacing:1px;
+    padding-top:0;
+}
+.opening-names{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.35rem;
+    margin-top:4px;
+}
+.person-name{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:3rem;
+    line-height:1.2;
+    margin-top:6px;
+}
+.family{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.25rem;
+    line-height:1.45;
+    margin-top:10px;
+}

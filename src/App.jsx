@@ -65,17 +65,6 @@ function Names() {
   )
 }
 
-function Dua() {
-  return (
-    <section className="dua-area">
-      <div className="no-gifts"> {w.noGifts} </div>
-      <div className="dua-symbol">✦</div>
-      <div className="dua-arabic" lang="ar" dir="rtl">{w.duaArabic}</div>
-      <div className="dua-english">{w.duaEnglish}</div>
-    </section>
-  )
-}
-
 function EventVenue() {
   return (
     <>
@@ -163,7 +152,7 @@ export default function App() {
   return (
     <>
       <Opening state={stage} onOpen={open} />
-      <audio ref={audio} loop preload="auto" src="/wedding-song2.mp3" />
+      <audio ref={audio} loop preload="auto" src="/wedding-nasheed.mp3" />
       <button className={`music-button${playing ? ' playing' : ''}`} onClick={toggle} aria-label="Music">
         <i className={playing ? 'fa-solid fa-music' : 'fa-solid fa-volume-xmark'} />
       </button>
@@ -172,7 +161,6 @@ export default function App() {
           <Flowers />
           <Intro />
           <Names />
-          <Dua />
           <section className="info-area">
             <Countdown target={w.countdownTarget} />
             <EventVenue />

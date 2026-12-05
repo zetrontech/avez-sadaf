@@ -27,9 +27,6 @@ export const wedding = {
     '&dates=20261226T133000Z/20261226T163000Z' +
     '&details=' + encodeURIComponent('Wedding Invitation - Avez weds Sadaf. After Namaaz-e-Magrib Followed By Dinner, Between 7.00 p.m. to 10.00 p.m.') +
     '&location=' + encodeURIComponent('Ground of the Church of St. Mary the Virgin, Below Elphinstone Bridge, Jagannath Bhatankar Road, Near Parel Railway Station, Parel East, Mumbai - 400012'),
-  noGifts: 'We Request No Gifts Please.',
-  duaArabic: 'بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-  duaEnglish: 'May Allah bless you both, bless your marriage, and unite you in goodness.',
   awaiting: 'Awaiting To Welcome You',
   compliments: 'With Best Compliments From :',
   family: "Shaikh's Family, Relatives & Friends",
