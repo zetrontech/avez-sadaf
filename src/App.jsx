@@ -61,6 +61,7 @@ function Names() {
       <div className="date-panel">
         <div className="date-main"><span>Insha Allah on</span><span>{w.date}</span></div>
         <div className="date-hijri">{w.hijri}</div>
+        <div className="nikkah-line">{w.nikkahLine}</div>
       </div>
     </section>
   )
@@ -69,6 +70,18 @@ function Names() {
 function EventVenue() {
   return (
     <>
+      <div className="event">
+        <div className="event-title">{w.nikkahTitle.toUpperCase()}</div>
+        <div className="event-badge">INSHA ALLAH</div>
+        <div className="event-date">{w.date}</div>
+        <div className="event-time"><i className="fa-regular fa-clock" />&nbsp; {w.nikkahTime}</div>
+        <div className="nikkah-venue">{w.nikkahVenue}</div>
+        <div className="buttons">
+          <a className="button" href={w.nikkahMapUrl} target="_blank" rel="noreferrer">
+            <i className="fa-solid fa-location-arrow" /> Directions
+          </a>
+        </div>
+      </div>
       <div className="event">
         <div className="event-title">{w.heading.toUpperCase()}</div>
         <div className="event-badge">INSHA ALLAH</div>

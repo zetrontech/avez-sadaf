@@ -1772,3 +1772,24 @@ body{
 @media(max-height:700px){
     .opening-content{ margin-top:5vh; }
 }
+
+/* Nikkah ceremony (client request 2026-12-05) */
+.nikkah-line{
+    margin:12px auto 0;
+    padding-top:10px;
+    max-width:330px;
+    border-top:1px dashed rgba(176,141,87,.45);
+    color:#3f5d82;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:.92rem;
+    line-height:1.55;
+}
+.nikkah-venue{
+    margin-top:8px;
+    color:#3e4b5e;
+    font-family:'Cinzel',serif;
+    font-size:.95rem;
+    font-weight:700;
+    letter-spacing:1px;
+}

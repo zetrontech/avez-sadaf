@@ -27,6 +27,11 @@ export const wedding = {
     '&dates=20261226T133000Z/20261226T163000Z' +
     '&details=' + encodeURIComponent('Wedding Invitation - Avez weds Sadaf. After Namaaz-e-Magrib Followed By Dinner, Between 7.00 p.m. to 10.00 p.m.') +
     '&location=' + encodeURIComponent('Ground of the Church of St. Mary the Virgin, Below Elphinstone Bridge, Jagannath Bhatankar Road, Near Parel Railway Station, Parel East, Mumbai - 400012'),
+  nikkahLine: 'Insha Allah Nikkah Ceremony on Saturday, 26th December, After Zohar at Bilal Masjid, Sewri',
+  nikkahTitle: 'Nikkah Ceremony',
+  nikkahTime: 'After Zohar',
+  nikkahVenue: 'Bilal Masjid, Sewri',
+  nikkahMapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Bilal Masjid, Sewri, Mumbai'),
   awaiting: 'Awaiting To Welcome You',
   compliments: 'With Best Compliments From :',
   family: "Shaikh's Family, Relatives & Friends",
