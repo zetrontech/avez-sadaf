@@ -2,7 +2,7 @@
 const VENUE_QUERY = 'Church of St. Mary the Virgin, Jagannath Bhatankar Road, Parel East, Mumbai 400012'
 
 export const wedding = {
-  title: 'Wedding | Avez & Sadaf',
+  title: 'Avez & Sadaf | Wedding Invitation | 26 December 2026',
   monogram: 'A & S',
   groom: 'Avez',
   bride: 'Sadaf',
