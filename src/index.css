@@ -1618,3 +1618,64 @@ body{
     line-height:1.45;
     margin-top:10px;
 }
+
+/* Client round 3: richer monogram + bigger names line */
+.monogram{
+    width:180px;
+    height:180px;
+    margin:22px auto 18px;
+    background:radial-gradient(circle at 40% 35%, #ffffff, #e6eef6 70%, #d9e4ef);
+}
+.monogram::before{
+    inset:7px;
+    border-color:rgba(185,147,85,.45);
+}
+.mg-wreath{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+.mg-letters{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    margin-top:-4px;
+}
+.mg-letters b{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:3.5rem;
+    line-height:1;
+    background:linear-gradient(160deg,#5f80a6 0%,#3d5a7d 55%,#2f4864 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.9));
+}
+.mg-a{ transform:translateY(-8px); }
+.mg-s{ transform:translateY(8px); }
+.mg-amp{
+    font-family:'Parisienne',cursive;
+    font-style:normal;
+    font-size:2rem;
+    color:#b08d57;
+    margin:0 2px;
+    transform:translateY(2px);
+}
+.opening-names{
+    font-size:2.15rem;
+    line-height:1.2;
+    margin-top:6px;
+    white-space:nowrap;
+}
+.opening-names em{
+    font-size:.72rem;
+    margin:0 12px;
+}
+@media(max-width:360px){
+    .opening-names{ font-size:1.8rem; }
+}

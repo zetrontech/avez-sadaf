@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { wedding as w } from './data.js'
 import Countdown from './Countdown.jsx'
 import Credit from './Credit.jsx'
+import Monogram from './Monogram.jsx'
 
 function Opening({ state, onOpen }) {
   if (state === 'gone') return null
@@ -14,7 +15,7 @@ function Opening({ state, onOpen }) {
       <div className="opening-content" onClick={onOpen} role="button" aria-label="Open the invitation">
         <div className="opening-label">A Wedding Invitation</div>
         <div className="opening-bismillah" lang="ar" dir="rtl">{w.bismillah}</div>
-        <div className="monogram"><span>{w.monogram}</span></div>
+        <Monogram />
         <div className="opening-names">{w.groom}<em>weds</em>{w.bride}</div>
         <div className="opening-line" />
         <div className="opening-tap">Tap to open the invitation</div>
