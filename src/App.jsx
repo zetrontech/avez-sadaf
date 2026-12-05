@@ -2,22 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { wedding as w } from './data.js'
 import Countdown from './Countdown.jsx'
 import Credit from './Credit.jsx'
-import Monogram from './Monogram.jsx'
 
 function Opening({ state, onOpen }) {
   if (state === 'gone') return null
   return (
     <div id="opening-overlay" className={state === 'opening' ? 'open' : ''}>
       <div className="opening-pattern" />
-      <div className="opening-arch" />
       <div className="curtain left" />
       <div className="curtain right" />
+      <div className="opening-seam" />
+      <div className="opening-arch" />
       <div className="opening-content" onClick={onOpen} role="button" aria-label="Open the invitation">
         <div className="opening-label">A Wedding Invitation</div>
         <div className="opening-bismillah" lang="ar" dir="rtl">{w.bismillah}</div>
-        <Monogram />
+        <div className="monogram"><svg className="mono-flower" viewBox="0 0 20 20" aria-hidden="true"><g fill="#b08d57">{[0, 60, 120, 180, 240, 300].map((r) => <ellipse key={r} cx="10" cy="5.2" rx="2.6" ry="4" transform={`rotate(${r} 10 10)`} />)}</g><circle cx="10" cy="10" r="2.2" fill="#f6f9fc" stroke="#b08d57" strokeWidth=".8" /></svg><span className="mono-text">A&amp;S</span></div>
         <div className="opening-names">{w.groom}<em>weds</em>{w.bride}</div>
-        <div className="opening-line" />
+        <div className="opening-divider"><span /></div>
         <div className="opening-tap">Tap to open the invitation</div>
       </div>
     </div>
